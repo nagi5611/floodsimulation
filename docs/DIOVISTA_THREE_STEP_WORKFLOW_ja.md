@@ -102,6 +102,7 @@ Free Edition は **`.fszproj` が XML 編集不可**のため、**フル自動�
 
 ## 関連ドキュメント
 
+- **[S01 GUI 操作手順表（一枚）](DIOVISTA_S01_GUI_STEPS_ja.md)**  
 - [MANUAL_RUN_ja.md](MANUAL_RUN_ja.md)  
 - [DIOVISTA_GUI_ishite_ja.md](DIOVISTA_GUI_ishite_ja.md)  
 - [DIOVISTA_MAPCONVERTER_matsuyama_gsi5_ja.md](DIOVISTA_MAPCONVERTER_matsuyama_gsi5_ja.md)
