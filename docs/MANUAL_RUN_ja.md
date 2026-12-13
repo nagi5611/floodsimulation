@@ -75,11 +75,12 @@ YAML 内で典型的に変更する項目:
 
 ## 5. DioVISTA/Flood での実行（Windows 推奨）
 
+**画面操作の詳細**: [DIOVISTA_GUI_ishite_ja.md](DIOVISTA_GUI_ishite_ja.md)（プロジェクト作成〜結果出力までステップバイステップ）。
+
 1. [Free Edition ダウンロード](https://diovista-ja.hitachi-power-solutions.com/cover/cover_download.html) または製品版
-2. `data/catalog.yaml` に従い **DEM5A（5m）** を `data/raw/dem5a/` に配置
-3. GUI でプロジェクト作成 → 石手川ダム位置（松山市湯山柳／宿野町付近）にダムを設定
-4. **ダム/ため池決壊シミュレーション** で `scenarios/S01_*.yaml` の `breach` を転記
-5. 計算後、最大浸水深を `outputs/<scenario_id>/` に出力
+2. `data/catalog.yaml` に従い **DEM5A（5m）** を地図コンバータで DioVISTA 形式に変換
+3. GUI でプロジェクト作成 → 防災ダム・河川・破堤／水柱崩壊で S01 YAML を転記
+4. 計算後、最大浸水深を `outputs/<scenario_id>/` に出力
 
 Free Edition の制限（公式）: **6時間超の現象不可**、**25m より細いメッシュ不可**。
 
