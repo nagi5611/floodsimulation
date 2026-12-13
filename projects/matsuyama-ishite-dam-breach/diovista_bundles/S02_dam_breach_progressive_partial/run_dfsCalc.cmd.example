@@ -1,0 +1,7 @@
+@echo off
+REM DioVISTA Pro + dfsCalc64.exe 用テンプレート（パスを環境に合わせて編集）
+set EXE=C:\Program Files\Hitachi\DioVISTA Flood\bin\dfsCalc64.exe
+set DATASET=%LOCALAPPDATA%\Hitachi\DioVISTA\...\dataset.ini
+set PROJECT=matsuyama_master.fsxproj
+REM シナリオ: S02_dam_breach_progressive_partial
+"%EXE%" -d "%DATASET%" -m 10 -o S02_dam_breach_progressive_partial -O . -I 60 -t 21600 "%PROJECT%"

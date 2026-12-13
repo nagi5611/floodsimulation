@@ -59,17 +59,35 @@ notepad "%MAPCONV%\conf\config.cmd"
 
 ---
 
-## 3. バッチ `matsuyama_ishite_gsi5.cmd` を作成
+## 3. バッチ `matsuyama_ishite_gsi5.cmd` を作成（sample.cmd 自動パッチ）
 
-リポジトリの雛形をコピーして編集:
+製品付属 `sample.cmd` の **呼び出し行はそのまま**、先頭の `set src` 等だけを松山向けに差し替えます。
 
 ```bat
-copy "%WORK%\..\..\projects\matsuyama-ishite-dam-breach\converter\matsuyama_ishite_gsi5.cmd.example" ^
-     "%MAPCONV%\GSI5\matsuyama_ishite_gsi5.cmd"
-notepad "%MAPCONV%\GSI5\matsuyama_ishite_gsi5.cmd"
+cd /d %WORK%\floodsimulation
+python scripts\diovista_map_pipeline.py patch-gsi5 ^
+  --sample-cmd "%MAPCONV%\GSI5\sample.cmd" ^
+  --output "%MAPCONV%\GSI5\matsuyama_ishite_gsi5.cmd"
 ```
 
-**編集内容の要点**:
+既定値は `projects/matsuyama-ishite-dam-breach/converter/gsi5_matsuyama.defaults.json`。パスだけ変える場合:
+
+```bat
+python scripts\diovista_map_pipeline.py patch-gsi5 ^
+  --sample-cmd "%MAPCONV%\GSI5\sample.cmd" ^
+  --output "%MAPCONV%\GSI5\matsuyama_ishite_gsi5.cmd" ^
+  --overrides "{\"src\":\"D:\\\\geo\\\\matsuyama_ishite\\\\gsi5_src\"}"
+```
+
+リポジトリ内ドライラン（参照 `sample_gsi5_reference.cmd`）:
+
+```bash
+python3 scripts/diovista_map_pipeline.py patch-gsi5 \
+  --sample-cmd projects/matsuyama-ishite-dam-breach/converter/sample_gsi5_reference.cmd \
+  --output /tmp/matsuyama_ishite_gsi5.cmd
+```
+
+**パラメータの要点**:
 
 | パラメータ | 松山・石手川向け値 | 説明 |
 |------------|-------------------|------|
@@ -113,24 +131,25 @@ copy "%MAPCONV%\GSI5\template\dataset.ini" "%MAPDATA%\data\matsuyama_ishite_dem5
 
 ---
 
-## 6. ルート `dataset.ini` に追記
+## 6. ルート `dataset.ini` に追記（自動）
 
-`%MAPDATA%\data\dataset.ini` を編集:
+**一括（変換出力のコピー + ini 追記）**:
 
 ```bat
-notepad "%MAPDATA%\data\dataset.ini"
+python scripts\diovista_map_pipeline.py install-layer ^
+  --mapdata-data "%MAPDATA%\data" ^
+  --execute
 ```
 
-`[dataset]` セクションに **1行追加**:
+**ini のみ追記**:
 
-```ini
-[dataset]
-basemap/dataset.ini
-i25k/dataset.ini
-matsuyama_ishite_dem5/dataset.ini
+```bat
+python scripts\diovista_map_pipeline.py register-dataset ^
+  --dataset-ini "%MAPDATA%\data\dataset.ini" ^
+  --execute
 ```
 
-既存行は消さない。追加だけ行う（[地図定義の設定](https://diovista-ja.hitachi-power-solutions.com/mapconverter/mapsettings-files.html)）。
+手動の場合は `[dataset]` に `matsuyama_ishite_dem5/dataset.ini` を **1行追加**（既存行は削除しない）。[地図定義の設定](https://diovista-ja.hitachi-power-solutions.com/mapconverter/mapsettings-files.html)
 
 `dataset.ini` の場所は `%LocalAppData%\Hitachi\DioVISTA\DioVISTA.xml` の `<dataset>` で確認（[FAQ](https://diovista-ja.hitachi-power-solutions.com/faq/faq_10_1-path-of-mapdata.html)）。
 

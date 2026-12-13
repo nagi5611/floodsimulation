@@ -1,0 +1,15 @@
+{
+  "datasetFolderName": "matsuyama_ishite_dem5",
+  "datasetIniEntry": "matsuyama_ishite_dem5/dataset.ini",
+  "gsi5": {
+    "src": "D:\\geo\\matsuyama_ishite\\gsi5_src",
+    "dst": "D:\\geo\\matsuyama_ishite\\gsi5_out\\matsuyama_ishite_dem5",
+    "zone": "4",
+    "minLevel": "10",
+    "maxLevel": "16",
+    "comment": "愛媛県松山市は平面直角座標系第IV系 → zone=4"
+  },
+  "configCmd": {
+    "gsi50": "D:\\geo\\gsi50\\DATA"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scenarioId": "S02_dam_breach_progressive_partial",
+  "scenarioName": "部分決壊・進展型（感度分析用）",
+  "meshSizeM": 10,
+  "durationHours": 72,
+  "timeStepSeconds": 30,
+  "rainfallEnabled": false,
+  "freeEditionLimits": {
+    "maxDurationHours": 6,
+    "minMeshSizeM": 25,
+    "note": "Free Edition は公式制限あり。超える場合は製品版またはパラメータを調整"
+  },
+  "diovistaGui": {
+    "menu": "[洪水シミュレーション] → [シミュレーション開始]",
+    "fields": {
+      "計算メッシュサイズ": 10,
+      "計算時間": "72時間0分（Freeは6時間以内）"
+    }
+  }
+}

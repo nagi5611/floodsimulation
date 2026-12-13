@@ -9,7 +9,9 @@
 | `scenario_fragment_S02_....fszproj` | S02 用 |
 | `scenario_fragment_S03_....fszproj` | S03 用 |
 
-作成手順: [docs/DIOVISTA_THREE_STEP_WORKFLOW_ja.md](../../../docs/DIOVISTA_THREE_STEP_WORKFLOW_ja.md)
+作成手順: [docs/DIOVISTA_FSZPROJ_SETUP_ja.md](../../../docs/DIOVISTA_FSZPROJ_SETUP_ja.md)  
+実機検証: [docs/DIOVISTA_THREE_STEP_VERIFICATION_ja.md](../../../docs/DIOVISTA_THREE_STEP_VERIFICATION_ja.md)  
+`.fszproj` は `.gitignore` 対象（ローカル生成物）
 
 YAML から取込用 CSV/JSON を生成:
 

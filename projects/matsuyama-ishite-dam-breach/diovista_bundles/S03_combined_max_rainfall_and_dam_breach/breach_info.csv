@@ -1,0 +1,2 @@
+﻿name,river_name,breach_pattern,breach_start_offset_hours,breach_width_m,breach_formation_time_hours,notes
+石手川ダム_決壊,石手川,instantaneous_full_width,12,,,YAMLから自動生成。距離・水位・幅時系列はGUIまたはマスターfsxprojで補完

@@ -151,10 +151,34 @@ def write_dfs_calc_example(out_dir: Path, scenario: dict) -> Path:
     return path
 
 
+def export_one(project_dir: Path, scenario_id: str, out_dir: Path | None) -> dict:
+    _, scenario = load_scenario(project_dir, scenario_id)
+    target = out_dir or (project_dir / "diovista_bundles" / scenario_id)
+    target.mkdir(parents=True, exist_ok=True)
+
+    paths = {
+        "breach_csv": write_breach_csv(target, scenario),
+        "simulation_params": write_simulation_params(target, scenario),
+        "apply_md": write_apply_md(target, scenario_id),
+        "dfs_calc": write_dfs_calc_example(target, scenario),
+    }
+    manifest = {
+        "scenarioId": scenario_id,
+        "sourceYaml": f"scenarios/{scenario_id}.yaml",
+        "outputs": {k: str(v.relative_to(project_dir)) for k, v in paths.items()},
+        "limitation": "DioVISTAはYAMLを直接読み込まない。本バンドル＋マスタープロジェクトで3ステップ運用",
+    }
+    (target / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return manifest
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="YAMLシナリオ→DioVISTA取込用バンドル")
     parser.add_argument("--project", type=Path, default=DEFAULT_PROJECT)
-    parser.add_argument("--scenario", required=True)
+    parser.add_argument("--scenario", help="シナリオ ID（--all と排他）")
+    parser.add_argument("--all", action="store_true", help="scenarios/*.yaml をすべて出力")
     parser.add_argument(
         "--out",
         type=Path,
@@ -162,25 +186,18 @@ def main() -> int:
     )
     args = parser.parse_args()
     project_dir = args.project.resolve()
-    _, scenario = load_scenario(project_dir, args.scenario)
-    out_dir = args.out or (project_dir / "diovista_bundles" / args.scenario)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    paths = {
-        "breach_csv": write_breach_csv(out_dir, scenario),
-        "simulation_params": write_simulation_params(out_dir, scenario),
-        "apply_md": write_apply_md(out_dir, args.scenario),
-        "dfs_calc": write_dfs_calc_example(out_dir, scenario),
-    }
-    manifest = {
-        "scenarioId": args.scenario,
-        "sourceYaml": f"scenarios/{args.scenario}.yaml",
-        "outputs": {k: str(v.relative_to(project_dir)) for k, v in paths.items()},
-        "limitation": "DioVISTAはYAMLを直接読み込まない。本バンドル＋マスタープロジェクトで3ステップ運用",
-    }
-    (out_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    if args.all:
+        manifests = []
+        for path in sorted((project_dir / "scenarios").glob("*.yaml")):
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            sid = data.get("id") or path.stem
+            manifests.append(export_one(project_dir, sid, args.out))
+        print(json.dumps({"exported": manifests}, ensure_ascii=False, indent=2))
+        return 0
+    if not args.scenario:
+        print("--scenario または --all を指定してください", file=sys.stderr)
+        return 2
+    manifest = export_one(project_dir, args.scenario, args.out)
     print(json.dumps(manifest, ensure_ascii=False, indent=2))
     return 0
 

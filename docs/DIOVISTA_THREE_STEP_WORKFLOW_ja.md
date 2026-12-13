@@ -51,9 +51,8 @@ YAML を変更したら **手順2の断片を作り直す**か、**export スク
 ```bash
 cd /path/to/floodsimulation
 python3 -m pip install pyyaml
-python3 scripts/export_diovista_scenario.py --scenario S01_dam_breach_instant_full_pool
-python3 scripts/export_diovista_scenario.py --scenario S02_dam_breach_progressive_partial
-python3 scripts/export_diovista_scenario.py --scenario S03_combined_max_rainfall_and_dam_breach
+python3 scripts/export_diovista_scenario.py --all
+python3 scripts/verify_three_step_readiness.py
 ```
 
 出力先: `projects/matsuyama-ishite-dam-breach/diovista_bundles/<scenario_id>/`
@@ -85,11 +84,19 @@ Free Edition は **`.fszproj` が XML 編集不可**のため、**フル自動�
 
 ---
 
+## 実装済み（リポジトリ）
+
+- `scripts/diovista_map_pipeline.py` … GSI5 `sample.cmd` パッチ、`dataset.ini` 追記、mapdata 配置  
+- `scripts/export_diovista_scenario.py --all` … S01〜S03 バンドル一括生成  
+- `scripts/verify_three_step_readiness.py` … 成果物整合チェック  
+- [DIOVISTA_FSZPROJ_SETUP_ja.md](DIOVISTA_FSZPROJ_SETUP_ja.md) … マスター／断片 `.fszproj` 作成  
+- [DIOVISTA_THREE_STEP_VERIFICATION_ja.md](DIOVISTA_THREE_STEP_VERIFICATION_ja.md) … Windows 実機チェックリスト  
+
 ## 今後の拡張（未実装）
 
-- マスター `.fsxproj` をリポジトリに同梱（ライセンス・サイズ・地域データの都合で **ユーザー環境で1回生成**が現実的）  
-- `export_diovista_scenario.py` から **PowerShell 自動パッチ**（`riverBreach` XML 要素）  
+- 製品版 `.fsxproj` 向け **PowerShell 自動パッチ**（`riverBreach` XML）  
 - S03 用 **降雨 NetCDF** 生成パイプライン  
+- **Windows 実機で V1〜V5 全 OK**（検証ログは各 PC の `diovista/verification_log.json`）  
 
 ---
 

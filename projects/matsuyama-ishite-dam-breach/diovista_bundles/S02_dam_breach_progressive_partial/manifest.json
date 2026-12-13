@@ -1,0 +1,11 @@
+{
+  "scenarioId": "S02_dam_breach_progressive_partial",
+  "sourceYaml": "scenarios/S02_dam_breach_progressive_partial.yaml",
+  "outputs": {
+    "breach_csv": "diovista_bundles/S02_dam_breach_progressive_partial/breach_info.csv",
+    "simulation_params": "diovista_bundles/S02_dam_breach_progressive_partial/simulation_params.json",
+    "apply_md": "diovista_bundles/S02_dam_breach_progressive_partial/apply_in_diovista_ja.md",
+    "dfs_calc": "diovista_bundles/S02_dam_breach_progressive_partial/run_dfsCalc.cmd.example"
+  },
+  "limitation": "DioVISTAはYAMLを直接読み込まない。本バンドル＋マスタープロジェクトで3ステップ運用"
+}

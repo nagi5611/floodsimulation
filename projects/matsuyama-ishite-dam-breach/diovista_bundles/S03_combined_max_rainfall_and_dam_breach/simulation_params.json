@@ -1,0 +1,20 @@
+{
+  "scenarioId": "S03_combined_max_rainfall_and_dam_breach",
+  "scenarioName": "想定最大規模降雨＋ダム決壊（複合災害）",
+  "meshSizeM": 25,
+  "durationHours": 48,
+  "timeStepSeconds": null,
+  "rainfallEnabled": true,
+  "freeEditionLimits": {
+    "maxDurationHours": 6,
+    "minMeshSizeM": 25,
+    "note": "Free Edition は公式制限あり。超える場合は製品版またはパラメータを調整"
+  },
+  "diovistaGui": {
+    "menu": "[洪水シミュレーション] → [シミュレーション開始]",
+    "fields": {
+      "計算メッシュサイズ": 25,
+      "計算時間": "48時間0分（Freeは6時間以内）"
+    }
+  }
+}
