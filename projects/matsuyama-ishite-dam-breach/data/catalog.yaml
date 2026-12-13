@@ -1,0 +1,80 @@
+# 松山市・石手川ダム決壊シナリオ用データカタログ
+# 各項目は paths.local にダウンロード後の相対パスを記入する。
+
+dem:
+  - id: gsi_dem5a_matsuyama
+    name: 数値標高モデル（DEM5A / 5m メッシュ）
+    provider: 国土地理院
+    url: https://fgd.gsi.go.jp/download/menu.php
+    alternateUrl: https://portal.cyberjapan.jp/help/entry/attic-dem5a.html
+    format: GeoTIFF
+    resolutionM: 5
+    crs: EPSG:6668
+    paths:
+      local: data/raw/dem5a/
+      status: not_downloaded
+    notes: 松山市域は複数タイル。boundingBox で必要タイルを特定。
+
+dem10b:
+  - id: gsi_dem10b_regional
+    name: 数値標高モデル（DEM10B / 10m、広域試算用）
+    provider: 国土地理院
+    url: https://fgd.gsi.go.jp/download/menu.php
+    resolutionM: 10
+    paths:
+      local: data/raw/dem10b/
+      status: not_downloaded
+
+river:
+  - id: mlit_river_gis
+    name: 河道・堤防・水制構造物（河川台帳GIS等）
+    provider: 国土交通省 / 愛媛県
+    url: https://www.skr.mlit.go.jp/matsuyam/
+    paths:
+      local: data/raw/river/
+      status: manual_request
+    notes: 詳細な縦横断は河川管理者への照会が必要な場合あり。
+
+hazard_official:
+  - id: skr_ishite_inundation_max
+    name: 重信川水系石手川 浸水想定区域図（想定最大規模 705mm/24h）
+    provider: 松山河川国道事務所
+    url: https://www.skr.mlit.go.jp/matsuyam/river/sinsuisouteikuikizu.html
+    paths:
+      local: data/reference/skr_ishite_max.pdf
+      status: reference_only
+  - id: skr_dam_discharge_inundation
+    name: 石手川ダム下流河川 浸水想定図（放流量想定最大規模・放流量別）
+    provider: 松山河川国道事務所
+    url: https://www.skr.mlit.go.jp/matsuyam/river/sinsuisouteikuikizu.html
+    paths:
+      local: data/reference/skr_dam_discharge/
+      status: reference_only
+    notes: ダム堤体決壊ではなく放流量前提の公表図。比較ベースラインとして利用。
+
+admin_boundary:
+  - id: city_matsuyama_boundary
+    name: 松山市 行政界
+    provider: 国土数値情報 / 松山市オープンデータ
+    url: https://www.city.matsuyama.ehime.jp/
+    paths:
+      local: data/raw/boundary/matsuyama.shp
+      status: not_downloaded
+
+landuse:
+  - id: gsi_landuse
+    name: 土地利用メッシュ / 目视解釈図（浸透・流出係数用）
+    provider: 国土地理院
+    url: https://nlftp.mlit.go.jp/ksj/
+    paths:
+      local: data/raw/landuse/
+      status: optional
+
+rainfall:
+  - id:amedas_matsuyama
+    name: アメダス・雨量観測（キャリブレーション用）
+    provider: 気象庁
+    url: https://www.data.jma.go.jp/
+    paths:
+      local: data/raw/rainfall/
+      status: optional

@@ -1,0 +1,11 @@
+{
+  "scenarioId": "S03_combined_max_rainfall_and_dam_breach",
+  "sourceYaml": "scenarios/S03_combined_max_rainfall_and_dam_breach.yaml",
+  "outputs": {
+    "breach_csv": "diovista_bundles/S03_combined_max_rainfall_and_dam_breach/breach_info.csv",
+    "simulation_params": "diovista_bundles/S03_combined_max_rainfall_and_dam_breach/simulation_params.json",
+    "apply_md": "diovista_bundles/S03_combined_max_rainfall_and_dam_breach/apply_in_diovista_ja.md",
+    "dfs_calc": "diovista_bundles/S03_combined_max_rainfall_and_dam_breach/run_dfsCalc.cmd.example"
+  },
+  "limitation": "DioVISTAはYAMLを直接読み込まない。本バンドル＋マスタープロジェクトで3ステップ運用"
+}

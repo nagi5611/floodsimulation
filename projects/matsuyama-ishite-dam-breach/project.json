@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schemas/flood-project.schema.json",
+  "id": "matsuyama-ishite-dam-breach",
+  "version": "0.1.0",
+  "title": "松山市全域・石手川ダム決壊洪水シナリオプロジェクト",
+  "description": "愛媛県松山市を対象範囲とし、石手川ダム（石手川）堤体決壊を前提とした洪水シミュレーション条件をシナリオとして定義・管理するプロジェクト。",
+  "locale": "ja-JP",
+  "studyArea": {
+    "name": "松山市（愛媛県）",
+    "adminCode": "38201",
+    "crs": "EPSG:6668",
+    "displayCrs": "EPSG:3857",
+    "boundingBox": {
+      "west": 132.65,
+      "south": 33.72,
+      "east": 133.05,
+      "north": 33.98,
+      "comment": "市域概略。精密境界は国土数値情報・行政区域データで差し替える。"
+    }
+  },
+  "hydrology": {
+    "riverSystem": "重信川水系",
+    "mainRiver": "石手川",
+    "dam": {
+      "name": "石手川ダム",
+      "operator": "国土交通省四国地方整備局 松山河川国道事務所 石手川ダム管理支所",
+      "address": "〒791-0123 松山市宿野町乙69-3",
+      "officialUrl": "https://www.skr.mlit.go.jp/matsuyam/river/ishitegawa/"
+    }
+  },
+  "defaultScenarioId": "S01_dam_breach_instant_full_pool",
+  "scenarioGlob": "scenarios/*.yaml",
+  "dataCatalog": "data/catalog.yaml",
+  "outputsDir": "outputs",
+  "simulationExecution": {
+    "autoRun": false,
+    "manualRunScript": "../../scripts/run_simulation.py",
+    "policyFile": "simulation.policy.yaml",
+    "documentation": "../../docs/MANUAL_RUN_ja.md",
+    "note": "run_simulation.py は既定でドライラン。--execute は手順・マニフェスト出力のみでリポジトリ内求解はしない。"
+  },
+  "simulationEngine": {
+    "recommended": [
+      "DioVISTA/Flood",
+      "HEC-RAS 2D",
+      "MIKE FLOOD",
+      "TUFLOW",
+      "LISFLOOD-FP",
+      "ANUGA"
+    ]
+  },
+  "references": [
+    {
+      "title": "松山河川国道事務所 浸水想定区域図等",
+      "url": "https://www.skr.mlit.go.jp/matsuyam/river/sinsuisouteikuikizu.html"
+    },
+    {
+      "title": "まつやま洪水ハザードマップ（石手川版）",
+      "url": "https://www.city.matsuyama.ehime.jp/kurashi/bosai/bousai/keihatu/20-kozui_hazard_map.html"
+    },
+    {
+      "title": "重ねるハザードマップ（国土地理院）",
+      "url": "https://disaportal.gsi.go.jp/"
+    }
+  ]
+}

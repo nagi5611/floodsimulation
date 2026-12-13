@@ -1,0 +1,27 @@
+# 洪水シミュレーション実行ポリシー（エージェント / CI 共通）
+#
+# ユーザー指示: クラウド上での勝手な計算実行は禁止。手元での手動実行のみ。
+
+autoRun:
+  enabled: false
+  reason: 性能劣化回避のため、エージェントによる計算実行を停止
+
+manualRun:
+  enabled: true
+  requireExplicitFlag: true
+  executeFlag: "--execute"
+  dryRunDefault: true
+
+engines:
+  DioVISTA/Flood:
+    type: desktop_gui
+    freeEditionLimits:
+      - シミュレーション6時間超不可
+      - 計算メッシュ25mより細かく不可
+    docs: https://diovista-ja.hitachi-power-solutions.com/cover/cover_download.html
+  HEC-RAS:
+    type: desktop_gui
+    exportFromScenario: scripts/export_hecras_notes.py
+  stub:
+    type: local_stub
+    description: エンジン未インストール時の接続確認・ドライランのみ

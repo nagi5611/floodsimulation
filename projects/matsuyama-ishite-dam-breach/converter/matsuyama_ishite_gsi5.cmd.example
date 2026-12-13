@@ -1,0 +1,16 @@
+@echo off
+REM 【非推奨・参照のみ】手動編集用のパラメータ一覧。
+REM 実運用は次で sample.cmd を丸ごと複製し変数だけ差し替え:
+REM   python scripts\diovista_map_pipeline.py patch-gsi5 ^
+REM     --sample-cmd "%DIOVISTA%\01_地図コンバータ\GSI5\sample.cmd" ^
+REM     --output "%DIOVISTA%\01_地図コンバータ\GSI5\matsuyama_ishite_gsi5.cmd"
+REM 既定パス: converter\gsi5_matsuyama.defaults.json
+
+set src=D:\geo\matsuyama_ishite\gsi5_src
+set dst=D:\geo\matsuyama_ishite\gsi5_out\matsuyama_ishite_dem5
+set zone=4
+set minLevel=10
+set maxLevel=16
+
+echo このファイル単体では変換しません。patch-gsi5 を使用してください。
+pause

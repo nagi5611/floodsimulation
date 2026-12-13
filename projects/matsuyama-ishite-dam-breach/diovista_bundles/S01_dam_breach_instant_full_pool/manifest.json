@@ -1,0 +1,11 @@
+{
+  "scenarioId": "S01_dam_breach_instant_full_pool",
+  "sourceYaml": "scenarios/S01_dam_breach_instant_full_pool.yaml",
+  "outputs": {
+    "breach_csv": "diovista_bundles/S01_dam_breach_instant_full_pool/breach_info.csv",
+    "simulation_params": "diovista_bundles/S01_dam_breach_instant_full_pool/simulation_params.json",
+    "apply_md": "diovista_bundles/S01_dam_breach_instant_full_pool/apply_in_diovista_ja.md",
+    "dfs_calc": "diovista_bundles/S01_dam_breach_instant_full_pool/run_dfsCalc.cmd.example"
+  },
+  "limitation": "DioVISTAはYAMLを直接読み込まない。本バンドル＋マスタープロジェクトで3ステップ運用"
+}
