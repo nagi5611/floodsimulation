@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nagi5611/floodsimulation/schemas/flood-project.schema.json",
+  "title": "FloodScenarioProject",
+  "type": "object",
+  "required": ["id", "version", "title", "studyArea", "defaultScenarioId"],
+  "properties": {
+    "id": { "type": "string" },
+    "version": { "type": "string" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "studyArea": {
+      "type": "object",
+      "required": ["name", "crs"],
+      "properties": {
+        "name": { "type": "string" },
+        "crs": { "type": "string" },
+        "boundingBox": {
+          "type": "object",
+          "properties": {
+            "west": { "type": "number" },
+            "south": { "type": "number" },
+            "east": { "type": "number" },
+            "north": { "type": "number" }
+          }
+        }
+      }
+    },
+    "defaultScenarioId": { "type": "string" }
+  }
+}

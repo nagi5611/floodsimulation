@@ -1,0 +1,44 @@
+id: S03_combined_max_rainfall_and_dam_breach
+name: 想定最大規模降雨＋ダム決壊（複合災害）
+description: |
+  公表の想定最大規模降雨（石手川 24h 705mm）とダム決壊を組み合わせた「ユーザー定義の複合シナリオ」。
+  公式ハザードマップの前提（ダム洪水調節あり）と異なるため、研究・BCP用の仮定として扱う。
+hazardType: combined
+status: draft
+
+rainfall:
+  enabled: true
+  eventType: design_hypothetical
+  hyetograph:
+    type: uniform_or_chicago
+    total24hMm: 705
+    durationHours: 24
+    positionParameter: null
+  reference:
+    name: 重信川水系石手川 想定最大規模
+    url: https://www.skr.mlit.go.jp/matsuyam/river/sinsuisouteikuikizu.html
+
+dam:
+  name: 石手川ダム
+  regulation:
+    enabled: false
+    notes: 決壊シナリオのため洪水調節機能は喪失とみなす。
+
+breach:
+  pattern: instantaneous_full_width
+  breachStartOffsetHours: 12
+  notes: 降雨開始から12h後に決壊（時系列は変更可）。
+
+simulation:
+  engine: DioVISTA/Flood
+  meshSizeM: 25
+  durationHours: 48
+  rainfallRunoff: enabled
+  includeTributaries: false
+
+outputs:
+  rasters:
+    - max_depth_geotiff
+  comparison:
+    - against_S01
+    - against_official_rainfall_map

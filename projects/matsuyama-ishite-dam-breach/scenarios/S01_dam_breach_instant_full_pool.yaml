@@ -1,0 +1,95 @@
+# 石手川ダム決壊シナリオ（基準案）
+id: S01_dam_breach_instant_full_pool
+name: 基準シナリオ：満水付近からの瞬時全決壊相当
+description: |
+  ダム湖（白鷺湖）に大量貯留がある状態で堤体が失われ、相当量が短時間に下流へ放出される想定。
+  公表ハザードマップ（降雨氾濫・堤防破堤）とは hazardType が異なるため、別途モデル校正が必要。
+hazardType: dam_break
+status: draft
+
+rainfall:
+  enabled: false
+  eventType: none
+  notes: 本シナリオは降雨を伴わないダム決壊単独。降雨併用は S03 を参照。
+  referenceRainfallProducts:
+    - name: 想定最大規模（石手川）
+      total24hMm: 705
+      source: 松山河川国道事務所 浸水想定区域図
+
+dam:
+  name: 石手川ダム
+  reservoirName: 白鷺湖
+  completed: "1973-03"
+  heightM: 87
+  crestLengthM: 278
+  catchmentAreaKm2: 72.6
+  surfaceAreaKm2: 0.5
+  sourceUrl: https://www.skr.mlit.go.jp/matsuyam/river/ishitegawa/gaiyo.html
+  floodControl:
+    designInflowM3s: 550
+    maxReleaseM3s: 300
+    maxRegulationM3s: 250
+    sourceUrl: https://www.skr.mlit.go.jp/matsuyam/river/ishitegawa/chosetu.html
+  storage:
+    initialWaterLevelM: null
+    initialStorageM3: null
+    targetFullStorageM3: null
+    notes: |
+      湛水位・総貯水容量は公式概要ページの容量配分図を転記する（本ファイルはプレースホルダ）。
+      決壊時刻の水位は運用状況・季節で変動するため、別パラメータセットで感度分析する。
+
+breach:
+  pattern: instantaneous_full_width
+  breachStartOffsetHours: 0
+  breachWidthM: null
+  breachFormationTimeHours: 0.25
+  breachBottomElevationM: null
+  failureMode: overtopping_then_structural
+  alternativePatterns:
+    - id: progressive_partial
+      description: 徐々に決壊幅が拡大（SMFROUT / HEC-RAS DAM BREAK 等で設定）
+    - id: piping
+      description: 内部侵食・パイピング起因（専門判断が必要）
+
+simulation:
+  engine: DioVISTA/Flood
+  alternateEngines:
+    - HEC-RAS 2D
+    - LISFLOOD-FP
+  domain: matsuyama_city_and_ishite_corridor
+  meshSizeM: 25
+  meshSizeNotes: 市域全域×5mは計算コスト大。25mから開始し感度分析で 10m/5m に細分化。
+  durationHours: 48
+  timeStepSeconds: 60
+  downstreamBoundary: tidal_or_stage_hydrograph
+  includeTributaries: false
+  includeUrbanDrainage: false
+  includeStormSurge: false
+  limitationsAlignedWithOfficialMaps: |
+    国公表の石手川浸水想定図は支川・高潮・内水を考慮しない旨の注記あり（計画規模図説明参照）。
+
+outputs:
+  rasters:
+    - max_depth_ascii
+    - max_depth_geotiff
+  vectors:
+    - inundation_polygon_0_5m_steps
+  reports:
+    - depth_duration_statistics
+    - evacuation_risk_index
+  guidelineExport:
+    enabled: false
+    target: 電子化ガイドライン第5版
+    notes: 製品版ソフトまたは自治体ワークフローで出力
+
+baselineOfficialProducts:
+  - type: rainfall_flood_map
+    name: 石手川 想定最大規模浸水想定区域図
+    url: https://www.skr.mlit.go.jp/matsuyam/river/sinsuisouteikuikizu.html
+  - type: dam_release_map
+    name: 石手川ダム下流 放流量想定浸水想定図
+    url: https://www.skr.mlit.go.jp/matsuyam/river/sinsuisouteikuikizu.html
+
+baselineComparisonNote: |
+  公表資料に「ダム堤体決壊」専用の浸水図は本調査時点で確認できず、
+  放流量想定・降雨堤防破堤想定との差分を明示して比較すること。

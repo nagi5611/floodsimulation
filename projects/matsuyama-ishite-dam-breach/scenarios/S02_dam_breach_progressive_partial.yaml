@@ -1,0 +1,32 @@
+id: S02_dam_breach_progressive_partial
+name: 部分決壊・進展型（感度分析用）
+description: 決壊幅・形成時間を変えたケース。BCP・避難時間評価用。
+hazardType: dam_break
+status: draft
+
+rainfall:
+  enabled: false
+
+dam:
+  name: 石手川ダム
+  storage:
+    initialWaterLevelM: null
+    scenarioFractionOfActiveStorage: [0.5, 0.8, 1.0]
+
+breach:
+  pattern: progressive_partial
+  breachWidthM: [30, 60, 120]
+  breachFormationTimeHours: [0.5, 2, 6]
+  sensitivityMatrix: true
+
+simulation:
+  engine: HEC-RAS 2D
+  meshSizeM: 10
+  durationHours: 72
+  timeStepSeconds: 30
+
+outputs:
+  rasters:
+    - max_depth_geotiff
+  reports:
+    - breach_parameter_sensitivity_summary
