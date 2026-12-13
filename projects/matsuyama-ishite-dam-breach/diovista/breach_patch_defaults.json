@@ -1,0 +1,39 @@
+{
+  "_comment": "GUI なしで fsxproj に破堤を書き込むときの既定値。環境に合わせて編集可能。",
+  "S01_dam_breach_instant_full_pool": {
+    "riverName": "石手川",
+    "breachName": "石手川ダム_決壊",
+    "distanceM": 2600,
+    "bank": "左岸",
+    "wlevTpM": 78.0,
+    "leveeGlevTpM": 74.0,
+    "widthM": 278,
+    "formationTimeSeconds": 900,
+    "breachStartTimeSeconds": 0,
+    "isConfluenceZone": false
+  },
+  "S02_dam_breach_progressive_partial": {
+    "riverName": "石手川",
+    "breachName": "石手川ダム_決壊",
+    "distanceM": 2600,
+    "bank": "左岸",
+    "wlevTpM": 78.0,
+    "leveeGlevTpM": 74.0,
+    "widthM": 120,
+    "formationTimeSeconds": 21600,
+    "breachStartTimeSeconds": 0,
+    "isConfluenceZone": false
+  },
+  "S03_combined_max_rainfall_and_dam_breach": {
+    "riverName": "石手川",
+    "breachName": "石手川ダム_決壊",
+    "distanceM": 2600,
+    "bank": "左岸",
+    "wlevTpM": 78.0,
+    "leveeGlevTpM": 74.0,
+    "widthM": 278,
+    "formationTimeSeconds": 900,
+    "breachStartTimeSeconds": 43200,
+    "isConfluenceZone": false
+  }
+}

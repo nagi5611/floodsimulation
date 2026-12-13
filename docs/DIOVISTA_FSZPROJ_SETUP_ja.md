@@ -1,6 +1,8 @@
 # マスター・シナリオ断片 `.fszproj` の初回作成手順（Windows）
 
-リポジトリは **YAML と取込バンドル**を管理します。**`.fszproj` は DioVISTA Free が生成するバイナリ形式**のため、**実機で1回（シナリオ追加時は断片のみ）**作成し、次のパスに保存してください（Git 非コミット推奨・`.gitignore` 対象）。
+リポジトリは **YAML と取込バンドル**を管理します。**`.fszproj` は DioVISTA Free が生成するバイナリ形式**のため **Linux では生成不可**。  
+**既定の保存先**: `projects/matsuyama-ishite-dam-breach/diovista/committed/`（**ここだけ Git コミット可**）。  
+**GUI なし**（製品版 `.fsxproj`）: [DIOVISTA_HEADLESS_ja.md](DIOVISTA_HEADLESS_ja.md) と `scripts/diovista_apply_scenario.py`。
 
 ```
 projects/matsuyama-ishite-dam-breach/diovista/

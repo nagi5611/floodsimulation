@@ -1,0 +1,13 @@
+# DioVISTA 製品版: GUI なしで破堤を fsxproj に書き込み → dfsCalc64
+# 1) matsuyama_master.fsxproj を diovista/committed/ に配置
+# 2) PowerShell 7 で実行
+
+$Repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$Project = Join-Path $Repo "projects/matsuyama-ishite-dam-breach/diovista/committed/matsuyama_master.fsxproj"
+$Csv = Join-Path $Repo "projects/matsuyama-ishite-dam-breach/diovista_bundles/S01_dam_breach_instant_full_pool/river_breach_official.csv"
+& (Join-Path $Repo "scripts/windows/Import-MatsuyamaRiverBreach.ps1") -Project $Project -Csv $Csv
+$Patched = Join-Path (Split-Path $Project) "matsuyama_master_scenario_S01_dam_breach_instant_full_pool.fsxproj"
+$Exe = "C:\Program Files\Hitachi\DioVISTA Flood\bin\dfsCalc64.exe"
+# dataset.ini パスは環境に合わせて設定
+$Dataset = "$env:LOCALAPPDATA\Hitachi\DioVISTA\dataset.ini"
+& $Exe -d $Dataset -m 25 -o S01_dam_breach_instant_full_pool -O . -I 60 -t 21600 $Patched

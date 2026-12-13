@@ -162,6 +162,25 @@ def export_one(project_dir: Path, scenario_id: str, out_dir: Path | None) -> dic
         "apply_md": write_apply_md(target, scenario_id),
         "dfs_calc": write_dfs_calc_example(target, scenario),
     }
+    try:
+        import subprocess
+
+        subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts/diovista_apply_scenario.py"),
+                "official-csv",
+                "--scenario",
+                scenario_id,
+                "--out",
+                str(target / "river_breach_official.csv"),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        paths["river_breach_official_csv"] = target / "river_breach_official.csv"
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        pass
     manifest = {
         "scenarioId": scenario_id,
         "sourceYaml": f"scenarios/{scenario_id}.yaml",

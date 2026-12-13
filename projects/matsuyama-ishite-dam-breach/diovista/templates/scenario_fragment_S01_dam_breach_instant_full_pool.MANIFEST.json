@@ -1,0 +1,17 @@
+{
+  "id": "S01_dam_breach_instant_full_pool",
+  "targetFszproj": "scenario_fragment_S01_dam_breach_instant_full_pool.fszproj",
+  "targetFsxproj": "scenario_fragment_S01_dam_breach_instant_full_pool.fsxproj",
+  "committedPath": "../committed/",
+  "gitIncluded": true,
+  "linuxCanGenerateFszproj": false,
+  "linuxCanGenerateFsxprojFragment": "requires matsuyama_master.fsxproj in committed/",
+  "automation": {
+    "officialCsv": "scripts/diovista_apply_scenario.py official-csv --scenario S01_dam_breach_instant_full_pool",
+    "patchFsxproj": "scripts/diovista_apply_scenario.py patch-fsxproj --master .../matsuyama_master.fsxproj --scenario S01_dam_breach_instant_full_pool",
+    "buildFragment": "scripts/diovista_apply_scenario.py build-fragment-fsxproj --master ... --scenario S01_dam_breach_instant_full_pool --out .../committed/scenario_fragment_S01_dam_breach_instant_full_pool.fsxproj",
+    "windowsImport": "scripts/windows/Import-MatsuyamaRiverBreach.ps1"
+  },
+  "breachDefaultsFile": "../breach_patch_defaults.json",
+  "note": ".fszproj バイナリは DioVISTA 実機保存が必要。クラウドは XML/CSV/スクリプトまでを Git で提供する。"
+}

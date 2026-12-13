@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<floodSim>
+  <conditions>
+    <diffusionalRivers>
+      <diffusionalRiver name="石手川">
+        <riverBreaches />
+      </diffusionalRiver>
+    </diffusionalRivers>
+  </conditions>
+</floodSim>

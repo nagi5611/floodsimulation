@@ -55,23 +55,56 @@ def check(project: Path) -> dict:
                 ok.append(f"{bundle.relative_to(ROOT)}/{name}")
 
     diovista = project / "diovista"
-    for name in (
+    headless_scripts = (
+        "scripts/diovista_apply_scenario.py",
+        "docs/DIOVISTA_HEADLESS_ja.md",
+    )
+    for rel in headless_scripts:
+        if (ROOT / rel).is_file():
+            ok.append(rel)
+        else:
+            issues.append(f"missing: {rel}")
+
+    template_manifest = (
+        diovista
+        / "templates/scenario_fragment_S01_dam_breach_instant_full_pool.MANIFEST.json"
+    )
+    if template_manifest.is_file():
+        ok.append(str(template_manifest.relative_to(ROOT)))
+    else:
+        issues.append(f"missing: {template_manifest.relative_to(ROOT)}")
+
+    breach_defaults = diovista / "breach_patch_defaults.json"
+    if breach_defaults.is_file():
+        ok.append(str(breach_defaults.relative_to(ROOT)))
+    else:
+        issues.append(f"missing: {breach_defaults.relative_to(ROOT)}")
+
+    committed_names = (
         "matsuyama_master.fszproj",
         "scenario_fragment_S01_dam_breach_instant_full_pool.fszproj",
         "scenario_fragment_S02_dam_breach_progressive_partial.fszproj",
         "scenario_fragment_S03_combined_max_rainfall_and_dam_breach.fszproj",
-    ):
-        p = diovista / name
+    )
+    missing_committed = []
+    for name in committed_names:
+        p = diovista / "committed" / name
         if p.is_file():
             ok.append(str(p.relative_to(ROOT)))
         else:
-            issues.append(
-                f"missing (Windows初回作成): {p.relative_to(ROOT)} — see DIOVISTA_FSZPROJ_SETUP_ja.md"
-            )
+            missing_committed.append(name)
+
+    if missing_committed:
+        issues.append(
+            "missing (DioVISTA実機またはbuild-fragment-fsxproj後に committed/ へ配置): "
+            + ", ".join(missing_committed)
+            + " — see docs/DIOVISTA_HEADLESS_ja.md"
+        )
 
     return {
-        "readyForRepoAutomation": len([i for i in issues if "Windows初回" not in i]) == 0,
-        "readyForGuiThreeStepOnWindows": len(issues) == 0,
+        "readyForRepoAutomation": len([i for i in issues if "committed/" not in i and "DioVISTA実機" not in i]) == 0,
+        "readyForGuiThreeStepOnWindows": len(missing_committed) == 0,
+        "readyForHeadlessFsxproj": (ROOT / "scripts/diovista_apply_scenario.py").is_file(),
         "issueCount": len(issues),
         "issues": issues,
         "checkedOkCount": len(ok),

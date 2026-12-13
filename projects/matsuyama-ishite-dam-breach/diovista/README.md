@@ -1,6 +1,6 @@
 # DioVISTA マスター／シナリオ断片（ユーザー作成）
 
-このフォルダに、初回セットアップで作成したファイルを置きます（Git にはコミットしない想定）。
+このフォルダにマスター／断片を置きます。**Git コミットは `committed/`・`templates/` のみ**（詳細は下表）。
 
 | ファイル | 用途 |
 |----------|------|
@@ -10,8 +10,14 @@
 | `scenario_fragment_S03_....fszproj` | S03 用 |
 
 作成手順: [docs/DIOVISTA_FSZPROJ_SETUP_ja.md](../../../docs/DIOVISTA_FSZPROJ_SETUP_ja.md)  
+GUI 最小化: [docs/DIOVISTA_HEADLESS_ja.md](../../../docs/DIOVISTA_HEADLESS_ja.md)  
 実機検証: [docs/DIOVISTA_THREE_STEP_VERIFICATION_ja.md](../../../docs/DIOVISTA_THREE_STEP_VERIFICATION_ja.md)  
-`.fszproj` は `.gitignore` 対象（ローカル生成物）
+
+| 場所 | Git |
+|------|-----|
+| `committed/` | `.fszproj` / `.fsxproj` を **コミット可**（生成後） |
+| `templates/` | 断片メタデータ（MANIFEST） |
+| ルート直下 `*.fszproj` | 無視（`.gitignore`） |
 
 YAML から取込用 CSV/JSON を生成:
 

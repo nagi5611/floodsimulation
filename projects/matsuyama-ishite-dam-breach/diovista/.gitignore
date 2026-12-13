@@ -1,3 +1,11 @@
+# ローカル生成物（既定は無視）
 *.fszproj
 *.fsxproj
+
+# Git 管理するコミット用テンプレ／断片（Windows DioVISTA または build-fragment-fsxproj 出力）
+!committed/
+!committed/**
+!templates/
+!templates/**
+
 verification_log.json
