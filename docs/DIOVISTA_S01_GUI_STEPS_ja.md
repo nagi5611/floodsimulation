@@ -2,7 +2,7 @@
 
 **対象シナリオ ID**: `S01_dam_breach_instant_full_pool`  
 **環境**: Windows 上の DioVISTA/Flood（Free Edition 可）  
-**前提**: 次のファイルが **あなたの PC 上に実在**すること（Git には含まれない。作成方法は [DIOVISTA_FSZPROJ_SETUP_ja.md](DIOVISTA_FSZPROJ_SETUP_ja.md)）。
+**前提**: 次のファイルが **あなたの PC 上に実在**すること（Git には含まれない）。断片の作り方（クリック単位）は **[DIOVISTA_S01_FRAGMENT_CREATE_ja.md](DIOVISTA_S01_FRAGMENT_CREATE_ja.md)**。マスターは [DIOVISTA_FSZPROJ_SETUP_ja.md](DIOVISTA_FSZPROJ_SETUP_ja.md)。
 
 | 必須ファイル | フルパス（リポジトリ clone 先を `REPO` とする） |
 |--------------|--------------------------------------------------|
