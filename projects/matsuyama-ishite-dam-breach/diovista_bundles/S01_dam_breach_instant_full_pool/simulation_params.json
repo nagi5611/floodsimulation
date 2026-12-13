@@ -1,0 +1,20 @@
+{
+  "scenarioId": "S01_dam_breach_instant_full_pool",
+  "scenarioName": "基準シナリオ：満水付近からの瞬時全決壊相当",
+  "meshSizeM": 25,
+  "durationHours": 48,
+  "timeStepSeconds": 60,
+  "rainfallEnabled": false,
+  "freeEditionLimits": {
+    "maxDurationHours": 6,
+    "minMeshSizeM": 25,
+    "note": "Free Edition は公式制限あり。超える場合は製品版またはパラメータを調整"
+  },
+  "diovistaGui": {
+    "menu": "[洪水シミュレーション] → [シミュレーション開始]",
+    "fields": {
+      "計算メッシュサイズ": 25,
+      "計算時間": "48時間0分（Freeは6時間以内）"
+    }
+  }
+}

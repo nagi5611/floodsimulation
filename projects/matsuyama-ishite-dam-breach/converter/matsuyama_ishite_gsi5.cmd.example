@@ -1,0 +1,25 @@
+@echo off
+REM DioVISTA 地図コンバータ GSI5 — 松山市・石手川向け
+REM 01_地図コンバータ\GSI5\ にコピーし、パスと zone を編集してから実行
+REM 参考: https://diovista-ja.hitachi-power-solutions.com/mapconverter/convert-5mdem-steps.html
+REM
+REM 愛媛県松山市は平面直角座標系 第IV系 → zone=4
+REM パス末尾にバックスラッシュを付けないこと
+
+set src=D:\geo\matsuyama_ishite\gsi5_src
+set dst=D:\geo\matsuyama_ishite\gsi5_out\matsuyama_ishite_dem5
+set zone=4
+set minLevel=10
+set maxLevel=16
+
+REM 以下は sample.cmd と同様に cmd フォルダ内の変換処理を呼び出す
+REM 製品付属の sample.cmd を開き、上記変数代入後に実行される行をこのファイルに合わせてコピーすること。
+REM 例: call "%~dp0cmd\build.bat" など（バージョンにより異なる）
+
+echo src=%src%
+echo dst=%dst%
+echo zone=%zone% (IV系=4, 愛媛県)
+echo.
+echo この雛形だけでは変換は開始しません。
+echo 同梱 sample.cmd をコピーし、先頭付近の set src/dst/zone/minLevel/maxLevel を上記に合わせてください。
+pause

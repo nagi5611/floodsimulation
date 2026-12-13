@@ -32,7 +32,17 @@ python3 scripts/run_simulation.py \
   --scenario S01_dam_breach_instant_full_pool
 ```
 
-## 3. 手動実行用マニフェスト出力（計算は外部エンジン）
+## 3. DioVISTA 3ステップ運用（YAML→取込バンドル）
+
+```bash
+python3 scripts/export_diovista_scenario.py --scenario S01_dam_breach_instant_full_pool
+```
+
+詳細: [DIOVISTA_THREE_STEP_WORKFLOW_ja.md](DIOVISTA_THREE_STEP_WORKFLOW_ja.md)
+
+地図コンバータ（GSI5）: [DIOVISTA_MAPCONVERTER_matsuyama_gsi5_ja.md](DIOVISTA_MAPCONVERTER_matsuyama_gsi5_ja.md)
+
+## 4. 手動実行用マニフェスト出力（計算は外部エンジン）
 
 ```bash
 python3 scripts/run_simulation.py \
@@ -51,7 +61,7 @@ python3 scripts/run_simulation.py --scenario S02_dam_breach_progressive_partial 
 python3 scripts/run_simulation.py --scenario S03_combined_max_rainfall_and_dam_breach --execute
 ```
 
-## 4. 編集する設定ファイル
+## 5. 編集する設定ファイル
 
 | ファイル | 役割 |
 |----------|------|
@@ -73,7 +83,7 @@ YAML 内で典型的に変更する項目:
 - `rainfall.hyetograph.total24hMm` — 降雨量
 - `simulation.meshSizeM` / `durationHours` — 計算条件
 
-## 5. DioVISTA/Flood での実行（Windows 推奨）
+## 6. DioVISTA/Flood での実行（Windows 推奨）
 
 **画面操作の詳細**: [DIOVISTA_GUI_ishite_ja.md](DIOVISTA_GUI_ishite_ja.md)（プロジェクト作成〜結果出力までステップバイステップ）。
 
@@ -84,7 +94,7 @@ YAML 内で典型的に変更する項目:
 
 Free Edition の制限（公式）: **6時間超の現象不可**、**25m より細いメッシュ不可**。
 
-## 6. 公表結果との比較（参考・計算代替ではない）
+## 7. 公表結果との比較（参考・計算代替ではない）
 
 ダム堤体決壊専用の公表浸水図は見当たらない場合がある。比較用の**公式浸水想定**:
 
@@ -92,7 +102,7 @@ Free Edition の制限（公式）: **6時間超の現象不可**、**25m より
 - [まつやま洪水ハザードマップ 石手川版](https://www.city.matsuyama.ehime.jp/kurashi/bosai/bousai/keihatu/20-kozui_hazard_map.html)
 - [重ねるハザードマップ](https://disaportal.gsi.go.jp/)
 
-## 7. データ取得（手動）
+## 8. データ取得（手動）
 
 - **DEM**: [基盤地図情報ダウンロード](https://fgd.gsi.go.jp/download/menu.php)（DEM5A）
 - **河川**: 松山河川国道事務所に河道GIS・縦横断の利用可否を確認
